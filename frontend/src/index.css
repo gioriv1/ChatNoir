@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-noir-50: #f6f6f7;
+  --color-noir-100: #e7e7ea;
+  --color-noir-200: #cfcfd4;
+  --color-noir-300: #a9a9b1;
+  --color-noir-400: #7b7b86;
+  --color-noir-500: #5c5c66;
+  --color-noir-600: #45454d;
+  --color-noir-700: #303036;
+  --color-noir-800: #1f1f23;
+  --color-noir-900: #141416;
+  --color-noir-950: #0b0b0c;
+
+  --color-ivoire: #faf7f0;
+  --color-ivoire-200: #f1ebdc;
+
+  --color-or-100: #f6edd5;
+  --color-or-200: #ead8a6;
+  --color-or-300: #dcc078;
+  --color-or-400: #d0ad5a;
+  --color-or-500: #c9a24b;
+  --color-or-600: #a9833a;
+  --color-or-700: #84652f;
+
+  --font-open: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: "Playfair Display", Georgia, serif;
+  --font-baskerville: "Libre Baskerville", Georgia, serif;
+
+  --color-dorado: #c4b35e;
+  --color-dorado-claro: #d4c470;
+  --color-rojo: #b8352b;
+  --color-carbon: #1e1e1e;
+  --color-grafito: #2b2b2b;
+  --color-pizarra: #46484b;
+  --color-acero: #3d4043;
+  --color-campo: #cdd4dd;
+}
+
+@utility titulo-gato {
+  @apply font-titulo font-black italic leading-none;
+}
+
+@layer base {
+  body {
+    @apply bg-ivoire text-noir-900 antialiased font-sans;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-noir-200 bg-white px-3.5 py-2.5 text-sm text-noir-900 placeholder:text-noir-400
+    focus:border-or-500 focus:outline-none focus:ring-2 focus:ring-or-500/30 disabled:bg-noir-50 disabled:text-noir-500;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-or-500 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-noir-900 text-ivoire hover:bg-noir-700;
+}
+@utility btn-gold {
+  @apply btn bg-or-500 text-noir-950 hover:bg-or-400;
+}
+@utility btn-outline {
+  @apply btn border border-noir-200 bg-white text-noir-800 hover:border-noir-400 hover:bg-noir-50;
+}
+@utility btn-danger {
+  @apply btn bg-red-700 text-white hover:bg-red-600;
+}
+@utility btn-icon {
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-noir-600 transition hover:bg-noir-100 hover:text-noir-900
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-or-500;
+}
+@utility card {
+  @apply rounded-2xl border border-noir-100 bg-white shadow-sm;
+}
+@utility table-base {
+  @apply w-full text-left text-sm;
+
+  & thead th {
+    @apply whitespace-nowrap bg-noir-900 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-ivoire;
+  }
+  & tbody td {
+    @apply border-b border-noir-100 px-3 py-3 align-middle;
+  }
+  & tbody tr:hover {
+    @apply bg-ivoire;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

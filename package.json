@@ -1,0 +1,21 @@
+{
+  "name": "chat-noir",
+  "version": "1.0.0",
+  "description": "Sistema web de gestión de compras y ventas para L'élégant chat noir",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "server": "cd backend && node server.js",
+    "client": "cd frontend && npm run dev -- --host",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
