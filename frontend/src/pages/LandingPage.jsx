@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { LogIn, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '../context/contextos';
 import { Collage, Imagen } from '../components/Collage';
 
@@ -22,7 +23,7 @@ const catalogo = [
 ];
 
 const Tarjeta = ({ children, className = '' }) => (
-    <div className={`rounded-2xl bg-carbon/95 px-4 py-5 font-open text-[13px] leading-relaxed text-white sm:text-sm ${className}`}>
+    <div className={`rounded-2xl border border-white/5 bg-carbon/95 px-5 py-5 text-[13px] leading-relaxed text-marfil/90 shadow-tarjeta sm:text-sm ${className}`}>
         {children}
     </div>
 );
@@ -31,7 +32,7 @@ export const LandingPage = () => {
     const { isAuthenticated } = useAuth();
 
     return (
-        <div className="font-open">
+        <div>
             <section id="inicio" className="relative scroll-mt-16 bg-[url('/img/tienda.jpg')] bg-cover bg-center">
                 <div className="absolute inset-0 bg-black/45" />
                 <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-16 lg:px-8">
@@ -45,16 +46,19 @@ export const LandingPage = () => {
                         <p className="mt-4 font-titulo text-2xl italic leading-snug text-white sm:text-3xl">
                             Tu tienda Departamental de Confianza
                         </p>
-                        <img src="/img/logo-horizontal.jpg" alt="L'élégant Chat Noir Departamental" className="mt-6 w-full max-w-sm rounded-md shadow-lg" />
-                        {isAuthenticated && (
-                            <Link to="/panel" className="mt-6 inline-block rounded-md bg-dorado px-5 py-2 font-semibold text-white underline hover:bg-dorado-claro">
-                                Ir a mi panel
-                            </Link>
-                        )}
+                        <img src="/img/logo-horizontal.jpg" alt="L'élégant Chat Noir Departamental" className="mt-6 w-full max-w-sm rounded-md border border-dorado/20 shadow-tarjeta" />
+                        <div className="mt-6 flex flex-wrap gap-3">
+                            {isAuthenticated ? (
+                                <Link to="/panel" className="btn-gold"><LayoutDashboard className="h-4 w-4" /> Ir a mi panel</Link>
+                            ) : (
+                                <Link to="/login" className="btn-gold"><LogIn className="h-4 w-4" /> Iniciar sesión</Link>
+                            )}
+                            <a href="#catalogo" className="btn-outline backdrop-blur">Ver catálogo</a>
+                        </div>
                     </div>
 
-                    <Tarjeta className="bg-carbon/85 md:ml-auto md:max-w-md">
-                        <h2 className="mb-4 text-lg font-bold uppercase tracking-wide">Bienvenido a Chat Noir</h2>
+                    <Tarjeta className="border-t-2 border-t-dorado bg-carbon/85 backdrop-blur md:ml-auto md:max-w-md">
+                        <h2 className="mb-4 font-baskerville text-lg font-bold uppercase tracking-wide text-dorado">Bienvenido a Chat Noir</h2>
                         <p className="text-justify">
                             Somos una tienda departamental de León, Guanajuato. En nuestras sucursales encuentras ropa para dama y
                             caballero, perfumería, calzado, accesorios, relojería y artículos para el hogar, todo con el estilo

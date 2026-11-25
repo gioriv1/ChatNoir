@@ -3,10 +3,10 @@ import { CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react';
 import { UIContext } from './contextos';
 
 const ICONOS = {
-    success: <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />,
-    error: <XCircle className="h-5 w-5 shrink-0 text-red-400" />,
-    warning: <AlertTriangle className="h-5 w-5 shrink-0 text-or-400" />,
-    info: <Info className="h-5 w-5 shrink-0 text-sky-400" />
+    success: <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />,
+    error: <XCircle className="h-5 w-5 shrink-0 text-rojo-claro" />,
+    warning: <AlertTriangle className="h-5 w-5 shrink-0 text-dorado" />,
+    info: <Info className="h-5 w-5 shrink-0 text-sky-300" />
 };
 
 export const UIProvider = ({ children }) => {
@@ -43,7 +43,7 @@ export const UIProvider = ({ children }) => {
 
             <div className="no-print fixed bottom-4 right-4 z-[70] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" aria-live="polite">
                 {toasts.map(t => (
-                    <div key={t.id} className="flex items-start gap-3 rounded-2xl border border-or-500/30 bg-noir-900 px-4 py-3 text-sm text-ivoire shadow-2xl">
+                    <div key={t.id} className="flex items-start gap-3 rounded-2xl border border-dorado/30 border-l-4 border-l-dorado bg-tinta px-4 py-3 text-sm text-marfil shadow-2xl shadow-black/60">
                         {ICONOS[t.type] || ICONOS.info}
                         <span className="font-medium leading-snug">{t.message}</span>
                     </div>
@@ -51,15 +51,15 @@ export const UIProvider = ({ children }) => {
             </div>
 
             {dialog && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-noir-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-                    <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+                    <div className="w-full max-w-md rounded-[1.75rem] border border-white/10 bg-carbon p-6 shadow-2xl shadow-black/60">
                         <div className="flex items-start gap-4">
-                            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${dialog.danger ? 'bg-red-100 text-red-700' : 'bg-or-100 text-or-700'}`}>
+                            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${dialog.danger ? 'bg-rojo/20 text-rojo-claro' : 'bg-dorado/15 text-dorado'}`}>
                                 <AlertTriangle className="h-5 w-5" />
                             </div>
                             <div>
-                                <h3 className="font-display text-xl font-semibold text-noir-900">{dialog.title}</h3>
-                                {dialog.message && <p className="mt-2 text-sm leading-relaxed text-noir-600">{dialog.message}</p>}
+                                <h3 className="font-baskerville text-xl font-bold text-marfil">{dialog.title}</h3>
+                                {dialog.message && <p className="mt-2 text-sm leading-relaxed text-humo">{dialog.message}</p>}
                             </div>
                         </div>
                         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

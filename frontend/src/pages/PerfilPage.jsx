@@ -95,14 +95,14 @@ export const PerfilPage = () => {
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                             <Foto src={contacto.foto || empleado?.foto} alt={user.nombre} className="h-24 w-24" />
                             <div>
-                                <p className="font-display text-2xl font-semibold">{user.nombre}</p>
-                                <p className="text-sm text-or-700">{user.rol_nombre} ({user.rol})</p>
-                                <p className="text-sm text-noir-500">Usuario: <strong>{user.nombre_usuario}</strong> · {user.sucursal}</p>
+                                <p className="font-baskerville text-2xl font-bold">{user.nombre}</p>
+                                <p className="text-sm text-dorado">{user.rol_nombre} ({user.rol})</p>
+                                <p className="text-sm text-humo">Usuario: <strong>{user.nombre_usuario}</strong> · {user.sucursal}</p>
                             </div>
                         </div>
 
                         {empleado && (
-                            <dl className="mt-6 grid gap-4 border-t border-noir-100 pt-5 sm:grid-cols-3">
+                            <dl className="mt-6 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
                                 <Dato label="Código de empleado">{empleado.codigo_empleado}</Dato>
                                 <Dato label="Puesto">{empleado.puesto}</Dato>
                                 <Dato label="Fecha de ingreso">{formatFecha(empleado.fecha_ingreso)}</Dato>
@@ -147,8 +147,8 @@ export const PerfilPage = () => {
 
                 <form onSubmit={cambiarPass} className="card h-fit p-6">
                     <div className="mb-4 flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-noir-900 text-or-400"><KeyRound className="h-5 w-5" /></div>
-                        <h2 className="text-lg font-semibold">Cambiar mi contraseña</h2>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-dorado/40 bg-tinta text-dorado"><KeyRound className="h-5 w-5" /></div>
+                        <h2 className="font-baskerville text-lg font-bold text-dorado">Cambiar mi contraseña</h2>
                     </div>
                     <div className="space-y-4">
                         <Field label="Contraseña actual" required>

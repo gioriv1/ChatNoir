@@ -197,7 +197,7 @@ export const ComprasPage = () => {
         <>
             {c.estatus === 'PENDIENTE' && (
                 <>
-                    <button className={conTexto ? 'btn-gold' : 'btn-icon hover:bg-emerald-50 hover:text-emerald-700'} title="Atender pedido" onClick={() => (conTexto ? atender(c) : verDetalle(c))}>
+                    <button className={conTexto ? 'btn-gold' : 'btn-icon-ok'} title="Atender pedido" onClick={() => (conTexto ? atender(c) : verDetalle(c))}>
                         <CheckCircle2 className="h-4 w-4" /> {conTexto && 'Atender pedido'}
                     </button>
                     <button className={conTexto ? 'btn-outline' : 'btn-icon'} title="Cancelar pedido" onClick={() => cancelar(c)}>
@@ -206,7 +206,7 @@ export const ComprasPage = () => {
                 </>
             )}
             {(c.estatus === 'PENDIENTE' || c.estatus === 'CANCELADA') && (
-                <button className={conTexto ? 'btn-danger' : 'btn-icon hover:bg-red-50 hover:text-red-700'} title="Eliminar pedido" onClick={() => eliminar(c)}>
+                <button className={conTexto ? 'btn-danger' : 'btn-icon-danger'} title="Eliminar pedido" onClick={() => eliminar(c)}>
                     <Trash2 className="h-4 w-4" /> {conTexto && 'Eliminar'}
                 </button>
             )}
@@ -233,7 +233,7 @@ export const ComprasPage = () => {
                     <button
                         key={e.value}
                         onClick={() => cambiarEstatusFiltro(e.value)}
-                        className={`rounded-full px-4 py-2 text-sm font-semibold transition ${filtros.estatus === e.value ? 'bg-noir-900 text-ivoire' : 'border border-noir-200 bg-white text-noir-600 hover:border-noir-400'}`}
+                        className={`rounded-full px-4 py-2 text-sm font-semibold transition ${filtros.estatus === e.value ? 'bg-dorado text-tinta shadow-sm shadow-black/40' : 'border border-white/15 bg-white/5 text-humo hover:border-dorado/60 hover:text-marfil'}`}
                     >
                         {e.label}
                     </button>
@@ -305,7 +305,7 @@ export const ComprasPage = () => {
                     </div>
                 )}
             </div>
-            {!loading && <p className="mt-3 text-sm text-noir-500">{compras.length} pedido(s) encontrados.</p>}
+            {!loading && <p className="mt-3 text-sm text-humo">{compras.length} pedido(s) encontrados.</p>}
 
             <Modal
                 open={!!detalle}
@@ -322,7 +322,7 @@ export const ComprasPage = () => {
                 {detalle && (
                     <>
                         {detalle.compra.estatus === 'PENDIENTE' && (
-                            <div className="mb-4 rounded-xl border border-or-200 bg-or-100/60 px-4 py-3 text-sm">
+                            <div className="mb-4 rounded-xl border border-dorado/30 bg-dorado/10 px-4 py-3 text-sm">
                                 Revisa los productos del pedido. Si todo es correcto, presiona <strong>“Atender pedido”</strong> para sumarlos al stock de <strong>{detalle.compra.sucursal}</strong>.
                             </div>
                         )}
@@ -335,7 +335,7 @@ export const ComprasPage = () => {
                             {detalle.compra.observaciones && <Dato label="Observaciones" className="sm:col-span-3">{detalle.compra.observaciones}</Dato>}
                         </dl>
                         <SectionTitle>Productos requeridos</SectionTitle>
-                        <div className="overflow-x-auto rounded-xl border border-noir-100">
+                        <div className="overflow-x-auto rounded-xl border border-white/10">
                             <table className="table-base">
                                 <thead>
                                     <tr>
@@ -349,7 +349,7 @@ export const ComprasPage = () => {
                                 <tbody>
                                     {detalle.detalles.map(d => (
                                         <tr key={d.id_detalle_compra}>
-                                            <td><p className="font-semibold">{d.nombre}</p><p className="text-xs text-noir-500">{[d.marca, d.presentacion].filter(Boolean).join(' · ')}</p></td>
+                                            <td><p className="font-semibold">{d.nombre}</p><p className="text-xs text-humo">{[d.marca, d.presentacion].filter(Boolean).join(' · ')}</p></td>
                                             <td className="font-mono text-xs">{d.codigo_barras || '—'}</td>
                                             <td className="text-center font-semibold">{d.cantidad}</td>
                                             <td className="text-right">{money(d.precio_compra)}</td>
@@ -362,7 +362,7 @@ export const ComprasPage = () => {
                         <div className="mt-4 ml-auto w-full max-w-xs space-y-1 text-sm">
                             <div className="flex justify-between"><span>Subtotal</span><span>{money(detalle.compra.subtotal)}</span></div>
                             <div className="flex justify-between"><span>IVA (16%)</span><span>{money(detalle.compra.iva)}</span></div>
-                            <div className="flex justify-between border-t border-noir-200 pt-1 text-base font-bold"><span>Total</span><span>{money(detalle.compra.total)}</span></div>
+                            <div className="flex justify-between border-t border-white/15 pt-1 text-base font-bold"><span>Total</span><span>{money(detalle.compra.total)}</span></div>
                         </div>
                     </>
                 )}
@@ -384,9 +384,9 @@ export const ComprasPage = () => {
                 }
             >
                 <div className="mb-5 grid gap-3 sm:grid-cols-3">
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><Store className="h-5 w-5 text-or-600" /><Dato label="Sucursal">{user.sucursal}</Dato></div>
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><User className="h-5 w-5 text-or-600" /><Dato label="Empleado">{user.nombre}</Dato></div>
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><Clock className="h-5 w-5 text-or-600" /><Dato label="Fecha y hora"><span className="font-mono">{ahora}</span></Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><Store className="h-5 w-5 text-dorado" /><Dato label="Sucursal">{user.sucursal}</Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><User className="h-5 w-5 text-dorado" /><Dato label="Empleado">{user.nombre}</Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><Clock className="h-5 w-5 text-dorado" /><Dato label="Fecha y hora"><span className="font-mono">{ahora}</span></Dato></div>
                 </div>
 
                 <Field label="1. Busca y agrega los productos" hint="Escribe al menos una letra y elige el producto de la lista.">
@@ -397,7 +397,7 @@ export const ComprasPage = () => {
                 {lineas.length === 0 ? (
                     <EmptyState title="El pedido está vacío" message="Usa el buscador de arriba para agregar productos." />
                 ) : (
-                    <div className="overflow-x-auto rounded-xl border border-noir-100">
+                    <div className="overflow-x-auto rounded-xl border border-white/10">
                         <table className="table-base">
                             <thead>
                                 <tr>
@@ -411,11 +411,11 @@ export const ComprasPage = () => {
                             <tbody>
                                 {lineas.map(l => (
                                     <tr key={l.id_producto}>
-                                        <td><p className="font-semibold">{l.nombre}</p><p className="text-xs text-noir-500">{l.marca}</p></td>
+                                        <td><p className="font-semibold">{l.nombre}</p><p className="text-xs text-humo">{l.marca}</p></td>
                                         <td><input type="number" min="1" step="1" className="input" value={l.cantidad} onChange={(e) => actualizarLinea(l.id_producto, 'cantidad', e.target.value)} /></td>
                                         <td><input type="number" min="0" step="0.01" className="input" value={l.precio_compra} onChange={(e) => actualizarLinea(l.id_producto, 'precio_compra', e.target.value)} /></td>
                                         <td className="whitespace-nowrap text-right font-semibold">{money((Number(l.cantidad) || 0) * (Number(l.precio_compra) || 0))}</td>
-                                        <td><button className="btn-icon hover:bg-red-50 hover:text-red-700" title="Quitar del pedido" onClick={() => setLineas(lineas.filter(x => x.id_producto !== l.id_producto))}><X className="h-4 w-4" /></button></td>
+                                        <td><button className="btn-icon-danger" title="Quitar del pedido" onClick={() => setLineas(lineas.filter(x => x.id_producto !== l.id_producto))}><X className="h-4 w-4" /></button></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -427,10 +427,10 @@ export const ComprasPage = () => {
                     <Field label="Observaciones (opcional)">
                         <textarea className="input min-h-20" value={observaciones} onChange={(e) => setObservaciones(e.target.value)} maxLength={255} placeholder="Ej. Proveedor, urgencia, notas..." />
                     </Field>
-                    <div className="space-y-1 rounded-xl bg-noir-900 p-4 text-sm text-ivoire">
+                    <div className="space-y-1 rounded-xl border border-dorado/30 bg-tinta p-4 text-sm text-marfil">
                         <div className="flex justify-between"><span>Subtotal</span><span>{money(subtotal)}</span></div>
                         <div className="flex justify-between"><span>IVA (16%)</span><span>{money(iva)}</span></div>
-                        <div className="flex justify-between border-t border-noir-700 pt-2 text-lg font-bold text-or-400"><span>Total</span><span>{money(total)}</span></div>
+                        <div className="flex justify-between border-t border-white/10 pt-2 text-lg font-bold text-dorado"><span>Total</span><span>{money(total)}</span></div>
                     </div>
                 </div>
             </Modal>

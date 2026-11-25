@@ -14,8 +14,8 @@ export default defineConfig({
         name: "L'élégant chat noir",
         short_name: 'Chat Noir',
         description: 'Sistema de gestión de compras y ventas de la tienda departamental',
-        theme_color: '#141416',
-        background_color: '#faf7f0',
+        theme_color: '#1e1e1e',
+        background_color: '#2b2b2b',
         icons: [
           {
             src: '/favicon.svg',

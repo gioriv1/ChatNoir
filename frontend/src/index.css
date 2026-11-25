@@ -1,53 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", ui-serif, Georgia, serif;
-
-  --color-noir-50: #f6f6f7;
-  --color-noir-100: #e7e7ea;
-  --color-noir-200: #cfcfd4;
-  --color-noir-300: #a9a9b1;
-  --color-noir-400: #7b7b86;
-  --color-noir-500: #5c5c66;
-  --color-noir-600: #45454d;
-  --color-noir-700: #303036;
-  --color-noir-800: #1f1f23;
-  --color-noir-900: #141416;
-  --color-noir-950: #0b0b0c;
-
-  --color-ivoire: #faf7f0;
-  --color-ivoire-200: #f1ebdc;
-
-  --color-or-100: #f6edd5;
-  --color-or-200: #ead8a6;
-  --color-or-300: #dcc078;
-  --color-or-400: #d0ad5a;
-  --color-or-500: #c9a24b;
-  --color-or-600: #a9833a;
-  --color-or-700: #84652f;
-
-  --font-open: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-titulo: "Playfair Display", Georgia, serif;
   --font-baskerville: "Libre Baskerville", Georgia, serif;
 
-  --color-dorado: #c4b35e;
-  --color-dorado-claro: #d4c470;
-  --color-rojo: #b8352b;
+  --color-tinta: #161616;
   --color-carbon: #1e1e1e;
   --color-grafito: #2b2b2b;
-  --color-pizarra: #46484b;
   --color-acero: #3d4043;
+  --color-pizarra: #46484b;
+  --color-niebla: #8d9096;
+  --color-humo: #b9bcc1;
+  --color-marfil: #f4f1e8;
   --color-campo: #cdd4dd;
+  --color-campo-claro: #e3e8ee;
+
+  --color-dorado: #c4b35e;
+  --color-dorado-claro: #d9ca7c;
+  --color-dorado-oscuro: #9c8d45;
+  --color-rojo: #b8352b;
+  --color-rojo-claro: #e0675d;
+
+  --shadow-tarjeta: 0 10px 30px -12px rgb(0 0 0 / 0.6);
 }
 
 @utility titulo-gato {
-  @apply font-titulo font-black italic leading-none;
+  @apply font-titulo font-black italic leading-none tracking-tight;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-ivoire text-noir-900 antialiased font-sans;
+    @apply bg-grafito text-marfil antialiased font-sans;
+    background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgb(196 179 94 / 0.07), transparent 70%);
+    background-attachment: fixed;
     margin: 0;
     min-height: 100vh;
   }
@@ -57,46 +47,71 @@
     display: flex;
     flex-direction: column;
   }
+
+  ::selection {
+    @apply bg-dorado text-tinta;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
 }
 
 @utility input {
-  @apply w-full rounded-xl border border-noir-200 bg-white px-3.5 py-2.5 text-sm text-noir-900 placeholder:text-noir-400
-    focus:border-or-500 focus:outline-none focus:ring-2 focus:ring-or-500/30 disabled:bg-noir-50 disabled:text-noir-500;
+  @apply w-full rounded-xl border border-transparent bg-campo px-3.5 py-2.5 text-sm text-tinta placeholder:text-acero/70
+    transition focus:border-dorado focus:bg-campo-claro focus:outline-none focus:ring-2 focus:ring-dorado/40
+    disabled:cursor-not-allowed disabled:bg-pizarra disabled:text-humo;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
-    focus:outline-none focus-visible:ring-2 focus-visible:ring-or-500 disabled:cursor-not-allowed disabled:opacity-50;
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-dorado focus-visible:ring-offset-2 focus-visible:ring-offset-carbon
+    disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-noir-900 text-ivoire hover:bg-noir-700;
+  @apply btn bg-dorado text-tinta shadow-sm shadow-black/30 hover:bg-dorado-claro active:bg-dorado-oscuro;
 }
 @utility btn-gold {
-  @apply btn bg-or-500 text-noir-950 hover:bg-or-400;
+  @apply btn-primary uppercase tracking-wide;
 }
 @utility btn-outline {
-  @apply btn border border-noir-200 bg-white text-noir-800 hover:border-noir-400 hover:bg-noir-50;
+  @apply btn border border-white/15 bg-white/5 text-marfil hover:border-dorado/60 hover:bg-white/10;
 }
 @utility btn-danger {
-  @apply btn bg-red-700 text-white hover:bg-red-600;
+  @apply btn bg-rojo text-white hover:bg-rojo-claro;
 }
 @utility btn-icon {
-  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-noir-600 transition hover:bg-noir-100 hover:text-noir-900
-    focus:outline-none focus-visible:ring-2 focus-visible:ring-or-500;
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-humo transition hover:bg-white/10 hover:text-marfil
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-dorado;
+}
+@utility btn-icon-danger {
+  @apply btn-icon hover:bg-rojo/20 hover:text-rojo-claro;
+}
+@utility btn-icon-ok {
+  @apply btn-icon hover:bg-emerald-500/15 hover:text-emerald-300;
 }
 @utility card {
-  @apply rounded-2xl border border-noir-100 bg-white shadow-sm;
+  @apply rounded-2xl border border-white/5 bg-carbon shadow-tarjeta;
+}
+@utility panel {
+  @apply rounded-xl border border-white/5 bg-acero/60;
 }
 @utility table-base {
   @apply w-full text-left text-sm;
 
   & thead th {
-    @apply whitespace-nowrap bg-noir-900 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-ivoire;
+    @apply whitespace-nowrap border-b border-dorado/30 bg-tinta px-3 py-3 text-xs font-bold uppercase tracking-wider text-dorado;
   }
   & tbody td {
-    @apply border-b border-noir-100 px-3 py-3 align-middle;
+    @apply border-b border-white/5 px-3 py-3 align-middle;
+  }
+  & tbody tr {
+    @apply transition-colors;
   }
   & tbody tr:hover {
-    @apply bg-ivoire;
+    @apply bg-white/[0.04];
+  }
+  & tfoot tr {
+    @apply bg-tinta font-bold text-dorado-claro;
   }
 }
 
@@ -104,7 +119,19 @@
   .no-print {
     display: none !important;
   }
-  body {
-    background: white;
+  body,
+  .card,
+  .table-base thead th,
+  .table-base tfoot tr {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  .card * {
+    color: black !important;
+  }
+  .table-base td,
+  .table-base th {
+    border-color: #ccc !important;
   }
 }

@@ -162,7 +162,7 @@ export const EmpleadosPage = () => {
             <div className="card mb-4 p-4">
                 <form onSubmit={(e) => { e.preventDefault(); setFiltro(busqueda.trim()); }} className="flex flex-col gap-3 md:flex-row md:items-center">
                     <div className="relative flex-1">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-noir-400" />
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niebla" />
                         <input className="input pl-10" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar por nombre, código, RFC, CURP, puesto, ciudad, teléfono..." />
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -227,9 +227,9 @@ export const EmpleadosPage = () => {
                                                 <button className="btn-icon" title="Ver todos los datos" onClick={() => setDetalle(e)}><Eye className="h-4 w-4" /></button>
                                                 <button className="btn-icon" title="Modificar" onClick={() => abrirForm(e)}><Pencil className="h-4 w-4" /></button>
                                                 {e.estatus ? (
-                                                    <button className="btn-icon hover:bg-red-50 hover:text-red-700" title="Dar de baja" onClick={() => eliminar(e)}><Trash2 className="h-4 w-4" /></button>
+                                                    <button className="btn-icon-danger" title="Dar de baja" onClick={() => eliminar(e)}><Trash2 className="h-4 w-4" /></button>
                                                 ) : (
-                                                    <button className="btn-icon hover:bg-emerald-50 hover:text-emerald-700" title="Reactivar" onClick={() => reactivar(e)}><RotateCcw className="h-4 w-4" /></button>
+                                                    <button className="btn-icon-ok" title="Reactivar" onClick={() => reactivar(e)}><RotateCcw className="h-4 w-4" /></button>
                                                 )}
                                             </div>
                                         </td>
@@ -240,7 +240,7 @@ export const EmpleadosPage = () => {
                     </div>
                 )}
             </div>
-            {!loading && <p className="mt-3 text-sm text-noir-500">{empleados.length} empleado(s) encontrados.</p>}
+            {!loading && <p className="mt-3 text-sm text-humo">{empleados.length} empleado(s) encontrados.</p>}
 
             <Modal open={!!detalle} onClose={cerrarDetalle} title={detalle ? nombreCompleto(detalle) : ''} subtitle={detalle && `Código de empleado: ${detalle.codigo_empleado}`}>
                 {detalle && (
@@ -360,7 +360,7 @@ export const EmpleadosPage = () => {
                                 <Field label="Nombre de usuario" required><input className="input font-mono" name="nombre_usuario" value={form.nombre_usuario} onChange={handleChange} /></Field>
                                 <Field label="Nueva contraseña" hint="Déjalo vacío si no quieres cambiarla. Mínimo 6 caracteres.">
                                     <div className="relative">
-                                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-noir-400" />
+                                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niebla" />
                                         <input type="text" className="input pl-10" name="contrasena" value={form.contrasena} onChange={handleChange} autoComplete="new-password" />
                                     </div>
                                 </Field>
@@ -379,15 +379,15 @@ export const EmpleadosPage = () => {
             >
                 {credenciales && (
                     <div className="text-center">
-                        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+                        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
                         <p className="mt-3 font-semibold">{credenciales.nombre}</p>
-                        <p className="mt-1 text-sm text-noir-500">Entrega estos datos al empleado para que pueda entrar al sistema:</p>
-                        <div className="mt-4 space-y-2 rounded-xl bg-noir-900 p-4 text-left text-ivoire">
-                            <p className="flex justify-between"><span className="text-noir-300">Usuario</span><strong className="font-mono text-or-400">{credenciales.nombre_usuario}</strong></p>
-                            <p className="flex justify-between"><span className="text-noir-300">Contraseña</span><strong className="font-mono text-or-400">{credenciales.contrasena}</strong></p>
-                            <p className="flex justify-between"><span className="text-noir-300">Rol</span><strong>{credenciales.rol}</strong></p>
+                        <p className="mt-1 text-sm text-humo">Entrega estos datos al empleado para que pueda entrar al sistema:</p>
+                        <div className="mt-4 space-y-2 rounded-xl border border-dorado/30 bg-tinta p-4 text-left text-marfil">
+                            <p className="flex justify-between"><span className="text-niebla">Usuario</span><strong className="font-mono text-dorado">{credenciales.nombre_usuario}</strong></p>
+                            <p className="flex justify-between"><span className="text-niebla">Contraseña</span><strong className="font-mono text-dorado">{credenciales.contrasena}</strong></p>
+                            <p className="flex justify-between"><span className="text-niebla">Rol</span><strong>{credenciales.rol}</strong></p>
                         </div>
-                        <p className="mt-3 text-xs text-noir-500">Recomiéndale cambiar su contraseña en “Mi perfil” al entrar por primera vez.</p>
+                        <p className="mt-3 text-xs text-humo">Recomiéndale cambiar su contraseña en “Mi perfil” al entrar por primera vez.</p>
                     </div>
                 )}
             </Modal>

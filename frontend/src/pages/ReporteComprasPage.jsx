@@ -26,7 +26,7 @@ export const ReporteComprasPage = () => {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <Link to="/compras" className="no-print mb-4 inline-flex items-center gap-1 text-sm font-semibold text-noir-600 hover:text-noir-900">
+            <Link to="/compras" className="no-print mb-4 inline-flex items-center gap-1 text-sm font-semibold text-humo hover:text-dorado">
                 <ArrowLeft className="h-4 w-4" /> Regresar a pedidos de compra
             </Link>
             <PageHeader
@@ -92,7 +92,7 @@ export const ReporteComprasPage = () => {
                                 ))}
                             </tbody>
                             <tfoot>
-                                <tr className="bg-noir-50 font-bold">
+                                <tr>
                                     <td colSpan={4} className="px-3 py-3 text-right">Totales</td>
                                     <td className="px-3 py-3 text-center">{reporte.totales.cantidad}</td>
                                     <td></td>

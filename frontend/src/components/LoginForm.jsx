@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/contextos';
 
-const campo = 'mt-1 h-12 w-full rounded-xl bg-campo px-4 text-base text-black outline-none focus:ring-2 focus:ring-dorado';
+const campo = 'input mt-2 h-12 px-4 text-base';
 
 export const LoginForm = () => {
     const { login } = useAuth();
@@ -33,7 +33,7 @@ export const LoginForm = () => {
 
     return (
         <form onSubmit={handleSubmit} className="mt-8" noValidate>
-            <label className="block text-2xl text-white sm:text-[1.7rem]">
+            <label className="block text-xl text-marfil sm:text-2xl">
                 Usuario:
                 <input
                     className={campo}
@@ -43,7 +43,7 @@ export const LoginForm = () => {
                 />
             </label>
 
-            <label className="mt-6 block text-2xl text-white sm:text-[1.7rem]">
+            <label className="mt-6 block text-xl text-marfil sm:text-2xl">
                 Contraseña:
                 <input
                     className={campo}
@@ -54,15 +54,15 @@ export const LoginForm = () => {
                 />
             </label>
 
-            {error && <p className="mt-4 rounded-lg bg-rojo/90 px-3 py-2 text-sm text-white" role="alert">{error}</p>}
+            {error && <p className="mt-5 rounded-xl border border-rojo/50 bg-rojo/20 px-4 py-2.5 text-sm font-medium text-rojo-claro" role="alert">{error}</p>}
 
             <div className="mt-10 text-center">
                 <button
                     type="submit"
                     disabled={enviando}
-                    className="h-12 w-full max-w-xs rounded-xl bg-dorado text-base font-bold uppercase text-white underline transition hover:bg-dorado-claro disabled:opacity-60"
+                    className="btn-gold h-12 w-full max-w-xs text-base font-bold"
                 >
-                    {enviando ? 'Entrando...' : 'Iniciar sesion'}
+                    {enviando ? 'Entrando...' : 'Iniciar sesión'}
                 </button>
             </div>
         </form>

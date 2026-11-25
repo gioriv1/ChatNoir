@@ -30,7 +30,7 @@ export const ExistenciasPage = () => {
 
     return (
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <Link to="/productos" className="no-print mb-4 inline-flex items-center gap-1 text-sm font-semibold text-noir-600 hover:text-noir-900">
+            <Link to="/productos" className="no-print mb-4 inline-flex items-center gap-1 text-sm font-semibold text-humo hover:text-dorado">
                 <ArrowLeft className="h-4 w-4" /> Regresar a productos
             </Link>
             <PageHeader
@@ -83,13 +83,13 @@ export const ExistenciasPage = () => {
                                         <td>{f.sucursal}</td>
                                         <td className="text-right">{f.precio_inventario || '—'}</td>
                                         <td className="text-right">{money(f.precio_sugerido)}</td>
-                                        <td className={`text-center font-bold ${f.existencia === 0 ? 'text-red-700' : ''}`}>{f.existencia}</td>
+                                        <td className={`text-center font-bold ${f.existencia === 0 ? 'text-rojo-claro' : ''}`}>{f.existencia}</td>
                                         <td className="text-right">{money(f.valor_inventario)}</td>
                                     </tr>
                                 ))}
                             </tbody>
                             <tfoot>
-                                <tr className="bg-noir-50 font-bold">
+                                <tr>
                                     <td colSpan={8} className="px-3 py-3 text-right">Totales</td>
                                     <td className="px-3 py-3 text-center">{reporte.totales.existencia}</td>
                                     <td className="px-3 py-3 text-right">{money(reporte.totales.valor_inventario)}</td>

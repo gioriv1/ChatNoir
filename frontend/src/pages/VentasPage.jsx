@@ -239,7 +239,7 @@ export const VentasPage = () => {
                                             <div className="flex justify-center gap-1">
                                                 <button className="btn-icon" title="Ver detalle" onClick={() => verDetalle(v)}><Eye className="h-4 w-4" /></button>
                                                 {isAdmin && v.estatus === 1 && (
-                                                    <button className="btn-icon hover:bg-red-50 hover:text-red-700" title="Cancelar venta" onClick={() => pedirCancelacion(v)}><Ban className="h-4 w-4" /></button>
+                                                    <button className="btn-icon-danger" title="Cancelar venta" onClick={() => pedirCancelacion(v)}><Ban className="h-4 w-4" /></button>
                                                 )}
                                             </div>
                                         </td>
@@ -250,7 +250,7 @@ export const VentasPage = () => {
                     </div>
                 )}
             </div>
-            {!loading && <p className="mt-3 text-sm text-noir-500">{ventas.length} venta(s) encontradas.</p>}
+            {!loading && <p className="mt-3 text-sm text-humo">{ventas.length} venta(s) encontradas.</p>}
 
             <Modal
                 open={!!detalle}
@@ -281,7 +281,7 @@ export const VentasPage = () => {
                             )}
                         </dl>
                         <SectionTitle>Productos vendidos</SectionTitle>
-                        <div className="overflow-x-auto rounded-xl border border-noir-100">
+                        <div className="overflow-x-auto rounded-xl border border-white/10">
                             <table className="table-base">
                                 <thead>
                                     <tr>
@@ -294,7 +294,7 @@ export const VentasPage = () => {
                                 <tbody>
                                     {detalle.detalles.map(d => (
                                         <tr key={d.id_detalle_venta}>
-                                            <td><p className="font-semibold">{d.nombre}</p><p className="text-xs text-noir-500">{[d.marca, d.codigo_barras].filter(Boolean).join(' · ')}</p></td>
+                                            <td><p className="font-semibold">{d.nombre}</p><p className="text-xs text-humo">{[d.marca, d.codigo_barras].filter(Boolean).join(' · ')}</p></td>
                                             <td className="text-center">{d.cantidad}</td>
                                             <td className="text-right">{money(d.precio_unitario)}</td>
                                             <td className="text-right">{money(d.subtotal)}</td>
@@ -324,9 +324,9 @@ export const VentasPage = () => {
                 }
             >
                 <div className="mb-5 grid gap-3 sm:grid-cols-3">
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><Store className="h-5 w-5 text-or-600" /><Dato label="Sucursal">{user.sucursal}</Dato></div>
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><User className="h-5 w-5 text-or-600" /><Dato label="Vendedor">{user.nombre}</Dato></div>
-                    <div className="flex items-center gap-3 rounded-xl bg-noir-50 px-4 py-3"><Clock className="h-5 w-5 text-or-600" /><Dato label="Fecha y hora"><span className="font-mono">{ahora}</span></Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><Store className="h-5 w-5 text-dorado" /><Dato label="Sucursal">{user.sucursal}</Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><User className="h-5 w-5 text-dorado" /><Dato label="Vendedor">{user.nombre}</Dato></div>
+                    <div className="flex items-center gap-3 panel px-4 py-3"><Clock className="h-5 w-5 text-dorado" /><Dato label="Fecha y hora"><span className="font-mono">{ahora}</span></Dato></div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-[1fr_auto]">
@@ -348,7 +348,7 @@ export const VentasPage = () => {
                 {lineas.length === 0 ? (
                     <EmptyState title="La venta está vacía" message="Usa el buscador para agregar productos." icon={ShoppingCart} />
                 ) : (
-                    <div className="overflow-x-auto rounded-xl border border-noir-100">
+                    <div className="overflow-x-auto rounded-xl border border-white/10">
                         <table className="table-base">
                             <thead>
                                 <tr>
@@ -363,18 +363,18 @@ export const VentasPage = () => {
                             <tbody>
                                 {lineas.map(l => (
                                     <tr key={l.id_producto}>
-                                        <td><p className="font-semibold">{l.nombre}</p><p className="text-xs text-noir-500">{l.marca}</p></td>
-                                        <td className="text-center text-noir-500">{l.existencia}</td>
+                                        <td><p className="font-semibold">{l.nombre}</p><p className="text-xs text-humo">{l.marca}</p></td>
+                                        <td className="text-center text-humo">{l.existencia}</td>
                                         <td>
                                             <div className="flex items-center justify-center gap-1">
-                                                <button type="button" className="btn-icon border border-noir-200" onClick={() => cambiarCantidad(l.id_producto, (Number(l.cantidad) || 1) - 1)} title="Quitar uno"><Minus className="h-4 w-4" /></button>
+                                                <button type="button" className="btn-icon border border-white/15" onClick={() => cambiarCantidad(l.id_producto, (Number(l.cantidad) || 1) - 1)} title="Quitar uno"><Minus className="h-4 w-4" /></button>
                                                 <input type="number" min="1" max={l.existencia} className="input w-16 text-center" value={l.cantidad} onChange={(e) => cambiarCantidad(l.id_producto, e.target.value)} />
-                                                <button type="button" className="btn-icon border border-noir-200" onClick={() => cambiarCantidad(l.id_producto, (Number(l.cantidad) || 0) + 1)} title="Agregar uno"><Plus className="h-4 w-4" /></button>
+                                                <button type="button" className="btn-icon border border-white/15" onClick={() => cambiarCantidad(l.id_producto, (Number(l.cantidad) || 0) + 1)} title="Agregar uno"><Plus className="h-4 w-4" /></button>
                                             </div>
                                         </td>
                                         <td className="whitespace-nowrap text-right">{money(l.precio)}</td>
                                         <td className="whitespace-nowrap text-right font-semibold">{money((Number(l.cantidad) || 0) * l.precio)}</td>
-                                        <td><button className="btn-icon hover:bg-red-50 hover:text-red-700" title="Quitar de la venta" onClick={() => setLineas(lineas.filter(x => x.id_producto !== l.id_producto))}><X className="h-4 w-4" /></button></td>
+                                        <td><button className="btn-icon-danger" title="Quitar de la venta" onClick={() => setLineas(lineas.filter(x => x.id_producto !== l.id_producto))}><X className="h-4 w-4" /></button></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -382,9 +382,9 @@ export const VentasPage = () => {
                     </div>
                 )}
 
-                <div className="mt-5 ml-auto max-w-xs rounded-xl bg-noir-900 p-4 text-ivoire">
+                <div className="mt-5 ml-auto max-w-xs rounded-xl border border-dorado/30 bg-tinta p-4 text-marfil">
                     <div className="flex justify-between text-sm"><span>Piezas</span><span>{piezas}</span></div>
-                    <div className="mt-2 flex justify-between border-t border-noir-700 pt-2 text-lg font-bold text-or-400"><span>Total a pagar</span><span>{money(total)}</span></div>
+                    <div className="mt-2 flex justify-between border-t border-white/10 pt-2 text-lg font-bold text-dorado"><span>Total a pagar</span><span>{money(total)}</span></div>
                 </div>
             </Modal>
 

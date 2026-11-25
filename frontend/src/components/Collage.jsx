@@ -12,7 +12,9 @@ const piezas = [
 
 export const Imagen = ({ src, className = '' }) => (
     <div className={`pb-3 ${className}`}>
-        <img src={`/img/${src}.jpg`} alt="" loading="lazy" className="h-full w-full rounded-xl object-cover" />
+        <div className="h-full w-full overflow-hidden rounded-xl ring-1 ring-white/10">
+            <img src={`/img/${src}.jpg`} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+        </div>
     </div>
 );
 

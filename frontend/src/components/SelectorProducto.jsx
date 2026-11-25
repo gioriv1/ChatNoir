@@ -21,7 +21,7 @@ export const SelectorProducto = ({ productos, onSelect, mostrarStock = false }) 
 
     return (
         <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-noir-400" />
+            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-niebla" />
             <input
                 className="input pl-10"
                 value={texto}
@@ -35,26 +35,26 @@ export const SelectorProducto = ({ productos, onSelect, mostrarStock = false }) 
                 }}
             />
             {texto.trim() && (
-                <div className="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded-xl border border-noir-200 bg-white shadow-xl">
+                <div className="absolute z-10 mt-1 max-h-72 w-full overflow-y-auto rounded-xl border border-white/15 bg-carbon shadow-xl shadow-black/60">
                     {resultados.length === 0 ? (
-                        <p className="px-4 py-3 text-sm text-noir-500">No se encontró ningún producto con “{texto}”.</p>
+                        <p className="px-4 py-3 text-sm text-humo">No se encontró ningún producto con “{texto}”.</p>
                     ) : resultados.map(p => (
                         <button
                             type="button"
                             key={p.id_producto}
                             onClick={() => elegir(p)}
-                            className="flex w-full items-center gap-3 border-b border-noir-50 px-3 py-2 text-left last:border-0 hover:bg-ivoire"
+                            className="flex w-full items-center gap-3 border-b border-white/5 px-3 py-2 text-left last:border-0 hover:bg-white/5"
                         >
                             <Foto src={p.foto} alt={p.nombre} className="h-10 w-10" />
                             <div className="min-w-0 flex-1">
                                 <p className="truncate text-sm font-semibold">{p.nombre}</p>
-                                <p className="truncate text-xs text-noir-500">
+                                <p className="truncate text-xs text-humo">
                                     {[p.marca, p.codigo_barras].filter(Boolean).join(' · ')}
-                                    {mostrarStock && <> · Stock: <strong className={p.existencia > 0 ? 'text-emerald-700' : 'text-red-700'}>{p.existencia}</strong></>}
+                                    {mostrarStock && <> · Stock: <strong className={p.existencia > 0 ? 'text-emerald-300' : 'text-rojo-claro'}>{p.existencia}</strong></>}
                                 </p>
                             </div>
                             <span className="whitespace-nowrap text-sm font-semibold">{money(p.precio_sugerido)}</span>
-                            <Plus className="h-4 w-4 text-or-600" />
+                            <Plus className="h-4 w-4 text-dorado" />
                         </button>
                     ))}
                 </div>

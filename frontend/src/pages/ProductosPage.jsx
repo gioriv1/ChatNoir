@@ -161,7 +161,7 @@ export const ProductosPage = () => {
             <div className="card mb-4 p-4">
                 <form onSubmit={buscar} className="flex flex-col gap-3 md:flex-row md:items-center">
                     <div className="relative flex-1">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-noir-400" />
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niebla" />
                         <input className="input pl-10" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar por nombre, marca, departamento, código de barras..." />
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -202,7 +202,7 @@ export const ProductosPage = () => {
                                         <td><Foto src={p.foto} alt={p.nombre} /></td>
                                         <td className="min-w-56">
                                             <p className="font-semibold">{p.nombre}</p>
-                                            <p className="line-clamp-2 text-xs text-noir-500">{p.descripcion}</p>
+                                            <p className="line-clamp-2 text-xs text-humo">{p.descripcion}</p>
                                         </td>
                                         <td>{p.marca || '—'}</td>
                                         <td>{p.departamento || '—'}</td>
@@ -214,10 +214,10 @@ export const ProductosPage = () => {
                                         <td className="whitespace-nowrap text-right">{p.precio_inventario ? money(p.precio_inventario.replace(/[^0-9.]/g, '')) : '—'}</td>
                                         <td className="whitespace-nowrap text-right font-semibold">{money(p.precio_sugerido)}</td>
                                         <td className="text-center">
-                                            <span className={`inline-flex min-w-10 justify-center rounded-lg px-2 py-1 text-sm font-bold ${p.existencia > 5 ? 'bg-emerald-50 text-emerald-700' : p.existencia > 0 ? 'bg-or-100 text-or-700' : 'bg-red-50 text-red-700'}`}>
+                                            <span className={`inline-flex min-w-10 justify-center rounded-lg px-2 py-1 text-sm font-bold ${p.existencia > 5 ? 'bg-emerald-500/15 text-emerald-300' : p.existencia > 0 ? 'bg-dorado/15 text-dorado-claro' : 'bg-rojo/20 text-rojo-claro'}`}>
                                                 {p.existencia}
                                             </span>
-                                            <p className="mt-0.5 text-[11px] text-noir-400">Total: {p.existencia_total}</p>
+                                            <p className="mt-0.5 text-[11px] text-niebla">Total: {p.existencia_total}</p>
                                         </td>
                                         <td><EstatusBadge activo={p.estatus} /></td>
                                         <td>
@@ -227,9 +227,9 @@ export const ProductosPage = () => {
                                                     <>
                                                         <button className="btn-icon" title="Modificar" onClick={() => abrirForm(p)}><Pencil className="h-4 w-4" /></button>
                                                         {p.estatus ? (
-                                                            <button className="btn-icon hover:bg-red-50 hover:text-red-700" title="Eliminar" onClick={() => eliminar(p)}><Trash2 className="h-4 w-4" /></button>
+                                                            <button className="btn-icon-danger" title="Eliminar" onClick={() => eliminar(p)}><Trash2 className="h-4 w-4" /></button>
                                                         ) : (
-                                                            <button className="btn-icon hover:bg-emerald-50 hover:text-emerald-700" title="Reactivar" onClick={() => reactivar(p)}><RotateCcw className="h-4 w-4" /></button>
+                                                            <button className="btn-icon-ok" title="Reactivar" onClick={() => reactivar(p)}><RotateCcw className="h-4 w-4" /></button>
                                                         )}
                                                     </>
                                                 )}
@@ -242,7 +242,7 @@ export const ProductosPage = () => {
                     </div>
                 )}
             </div>
-            {!loading && <p className="mt-3 text-sm text-noir-500">{productos.length} producto(s) encontrados.</p>}
+            {!loading && <p className="mt-3 text-sm text-humo">{productos.length} producto(s) encontrados.</p>}
 
             <Modal open={!!detalle} onClose={cerrarDetalle} title={detalle?.producto.nombre} subtitle={`Producto #${detalle?.producto.id_producto}`}>
                 {detalle && (
@@ -266,7 +266,7 @@ export const ProductosPage = () => {
                             <SectionTitle>Stock por sucursal</SectionTitle>
                             <div className="grid gap-2 sm:grid-cols-2">
                                 {detalle.existencias.map(e => (
-                                    <div key={e.id_sucursal} className="flex items-center justify-between rounded-xl border border-noir-100 px-4 py-2.5">
+                                    <div key={e.id_sucursal} className="flex items-center justify-between panel px-4 py-2.5">
                                         <span className="text-sm">{e.sucursal}</span>
                                         <span className="font-bold">{e.existencia} pzas</span>
                                     </div>
